@@ -1,0 +1,5 @@
+const photo=id=>'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w=1200&q=85';
+const images=['1600596542815-ffad4c1539a9','1600607687939-ce8a6c25118c','1600607687920-4e2a09cf159d','1600210492486-724fe5c67fb0','1600566753086-00f18fb6b3ea','1600585154340-be6161a56a0c','1600047509807-ba8f99d2cdde','1600607687644-c7171b42498f'].map(photo);
+const entries=[['The Olive House','Villa','Mallorca',2450000,340,4],['Casa Forma','Apartment','Barcelona',890000,125,2],['The Dune Residence','Villa','Comporta',3200000,420,5],['Atelier No. 8','Townhouse','Lisbon',1450000,210,3],['Marina Loft','Apartment','Valencia',620000,95,2],['Villa Sol','Villa','Marbella',2800000,380,4],['The Garden House','Townhouse','Porto',1150000,180,3],['Terra Penthouse','Apartment','Madrid',1750000,230,3]];
+export const properties=entries.map(([name,type,location,price,area,beds],i)=>({id:i+1,name,type,location,price,area,beds,images:[images[i],images[(i+3)%8],images[(i+5)%8]]}));
+export const money=n=>new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
